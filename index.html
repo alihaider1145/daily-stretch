@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morning Mobility Routine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-4">
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-xl p-6 mb-4">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Morning Mobility Routine</h1>
+            <p class="text-gray-600 mb-4">Hip flexor and hamstring focus - <span id="totalMinutes">12</span> minutes</p>
+            
+            <div class="w-full bg-gray-200 rounded-full h-3 mb-6">
+                <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-indigo-600 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <div id="exerciseCard" class="bg-gradient-to-br from-blue-100 to-indigo-100 rounded-xl p-6 mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 id="exerciseName" class="text-2xl font-bold text-gray-800">Cat-Cow Stretch</h2>
+                        <p id="exerciseInfo" class="text-sm text-gray-600 mt-1">8-10 reps</p>
+                    </div>
+                    <div class="text-right">
+                        <div id="timerDisplay" class="text-4xl font-bold text-indigo-600">1:00</div>
+                        <div id="exerciseCounter" class="text-sm text-gray-600">Exercise 1/10</div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg overflow-hidden mb-4 shadow-md">
+                    <img id="exerciseImage" src="" alt="" class="w-full h-64 object-cover">
+                </div>
+
+                <p id="exerciseDescription" class="text-gray-700 leading-relaxed mb-4"></p>
+
+                <div class="flex gap-3">
+                    <button id="playPauseBtn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center justify-center gap-2">
+                        <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        <svg id="pauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                            <rect x="6" y="4" width="4" height="16"></rect>
+                            <rect x="14" y="4" width="4" height="16"></rect>
+                        </svg>
+                        <span id="playPauseText">Start</span>
+                    </button>
+                    <button id="skipBtn" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition-colors flex items-center gap-2">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                            <line x1="19" y1="5" x2="19" y2="19"></line>
+                        </svg>
+                        Skip
+                    </button>
+                </div>
+            </div>
+
+            <div id="completeCard" class="bg-gradient-to-br from-green-100 to-emerald-100 rounded-xl p-8 text-center mb-6" style="display: none;">
+                <div class="text-6xl mb-4">🎉</div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Routine Complete!</h2>
+                <p class="text-gray-600 mb-6">Great work on your mobility session</p>
+                <button id="resetBtn" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors inline-flex items-center gap-2">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="1 4 1 10 7 10"></polyline>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                    </svg>
+                    Start Over
+                </button>
+            </div>
+
+            <div class="border-t pt-4">
+                <h3 class="font-semibold text-gray-700 mb-3">Exercise List</h3>
+                <div id="exerciseList" class="grid gap-2"></div>
+            </div>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-gray-700">
+            <p class="font-semibold mb-2">Tips for success:</p>
+            <ul class="space-y-1">
+                <li>Do this routine daily for best results</li>
+                <li>Never force a stretch - breathe and relax into it</li>
+                <li>For hip flexors: squeeze your glutes to deepen the stretch</li>
+                <li>Keep slight knee bend in hamstring stretches if needed</li>
+                <li>Consistency beats intensity - take it easy!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        var exercises = [
+            {
+                name: "Cat-Cow Stretch",
+                duration: 60,
+                sets: "8-10 reps",
+                description: "Warms up the spine and prepares the body. On hands and knees, alternate between arching your back (cow) and rounding it (cat).",
+                focus: "Spinal mobility",
+                image: "https://i.postimg.cc/pmGWVCJ5/cat-cow.jpg"
+            },
+            {
+                name: "World's Greatest Stretch",
+                duration: 90,
+                sets: "3 per side",
+                description: "Lunge position, drop back knee, rotate torso toward front leg and reach up. This hits hip flexors, hamstrings, and thoracic spine all at once.",
+                focus: "Hip flexors and hamstrings",
+                image: "https://i.postimg.cc/yJDVDRL9/worlds-greatest-stretch.jpg"
+            },
+            {
+                name: "90/90 Hip Stretch",
+                duration: 75,
+                sets: "Hold each side",
+                description: "Sit with front leg at 90 degrees and back leg at 90 degrees. Lean forward over front leg to stretch hip. This targets deep hip flexors and external rotators.",
+                focus: "Hip flexors and mobility",
+                image: "https://i.postimg.cc/mPXLZjy2/90-90-hip.jpg"
+            },
+            {
+                name: "Kneeling Hip Flexor Stretch",
+                duration: 60,
+                sets: "Hold each side",
+                description: "Half-kneeling position, push hips forward while keeping torso upright. Squeeze glute of back leg. THIS is the key hip flexor stretch.",
+                focus: "Hip flexors",
+                image: "https://i.postimg.cc/68jW6cfn/kneeling-hipflexor.jpg"
+            },
+            {
+                name: "Standing Pike Stretch",
+                duration: 60,
+                sets: "Hold and pulse",
+                description: "Feet hip-width, fold forward keeping slight knee bend. Let gravity do the work. Focus on lengthening, not forcing. For tight hamstrings.",
+                focus: "Hamstrings and lower back",
+                image: "https://i.postimg.cc/CRPhM7sj/standing-pike.jpg"
+            },
+            {
+                name: "Downward Dog Pedaling",
+                duration: 60,
+                sets: "Alternate legs",
+                description: "Downward dog position, alternate pressing heels toward ground. This dynamically stretches calves and hamstrings while building shoulder stability.",
+                focus: "Hamstrings and calves",
+                image: "https://i.postimg.cc/zytzD7FW/downward-dog-pedaling.jpg"
+            },
+            {
+                name: "Lizard Pose",
+                duration: 75,
+                sets: "Hold each side",
+                description: "Low lunge with both hands inside front foot. Drop back knee. Option to drop to forearms for deeper hip flexor stretch. Breathe into it.",
+                focus: "Deep hip flexors",
+                image: "https://i.postimg.cc/HJrprM68/lizard-pose.png"
+            },
+            {
+                name: "Brettzell Stretch",
+                duration: 75,
+                sets: "Hold each side",
+                description: "Lie on side, grab top ankle behind you, pull bottom knee to chest. Stretches hip flexor of top leg while stretching glute of bottom leg.",
+                focus: "Hip flexors and glutes",
+                image: "https://i.postimg.cc/k21JMsvG/brettzell-stretch.jpg"
+            },
+            {
+                name: "Thread the Needle",
+                duration: 60,
+                sets: "Hold each side",
+                description: "On all fours, thread one arm under the body and rotate. Opens up thoracic spine and shoulders. Great for desk workers.",
+                focus: "Thoracic rotation",
+                image: "https://i.postimg.cc/QBFXF7fq/thread-the-needle.png"
+            },
+            {
+                name: "Child's Pose to Cobra",
+                duration: 60,
+                sets: "Flow 6-8 times",
+                description: "Move from child's pose (hips to heels, arms extended) to cobra (chest lifted, hips down). Flow between spinal flexion and extension.",
+                focus: "Spinal mobility",
+                image: "https://i.postimg.cc/QF48NmJT/child-pose-to-cobra.png"
+            }
+        ];
+
+        var currentIndex = 0;
+        var timeLeft = exercises[0].duration;
+        var isRunning = false;
+        var completedExercises = [];
+        var timerInterval = null;
+
+        var totalTime = 0;
+        for (var i = 0; i < exercises.length; i++) {
+            totalTime = totalTime + exercises[i].duration;
+        }
+
+        function formatTime(seconds) {
+            var mins = Math.floor(seconds / 60);
+            var secs = seconds % 60;
+            var secsStr = '';
+            if (secs < 10) {
+                secsStr = '0' + secs;
+            } else {
+                secsStr = secs.toString();
+            }
+            return mins.toString() + ':' + secsStr;
+        }
+
+        function updateProgress() {
+            var elapsedTime = 0;
+            for (var i = 0; i < completedExercises.length; i++) {
+                elapsedTime = elapsedTime + exercises[completedExercises[i]].duration;
+            }
+            elapsedTime = elapsedTime + (exercises[currentIndex].duration - timeLeft);
+            var progress = (elapsedTime / totalTime) * 100;
+            document.getElementById('progressBar').style.width = progress.toString() + '%';
+        }
+
+        function updateDisplay() {
+            var exercise = exercises[currentIndex];
+            document.getElementById('exerciseName').textContent = exercise.name;
+            document.getElementById('exerciseInfo').textContent = exercise.sets + ' - ' + exercise.focus;
+            document.getElementById('exerciseDescription').textContent = exercise.description;
+            document.getElementById('exerciseImage').src = exercise.image;
+            document.getElementById('exerciseImage').alt = exercise.name;
+            document.getElementById('timerDisplay').textContent = formatTime(timeLeft);
+            document.getElementById('exerciseCounter').textContent = 'Exercise ' + (currentIndex + 1).toString() + '/' + exercises.length.toString();
+            updateProgress();
+            renderExerciseList();
+        }
+
+        function renderExerciseList() {
+            var listEl = document.getElementById('exerciseList');
+            listEl.innerHTML = '';
+            
+            for (var idx = 0; idx < exercises.length; idx++) {
+                var ex = exercises[idx];
+                var isCompleted = completedExercises.indexOf(idx) !== -1;
+                var isCurrent = idx === currentIndex;
+                
+                var borderClass = isCurrent ? 'border-indigo-500 bg-indigo-50' : 
+                                   isCompleted ? 'border-green-500 bg-green-50' : 
+                                   'border-gray-200 bg-gray-50';
+                
+                var badgeClass = isCompleted ? 'bg-green-500 text-white' :
+                                  isCurrent ? 'bg-indigo-500 text-white' :
+                                  'bg-gray-300 text-gray-600';
+                
+                var badgeText = isCompleted ? 'check' : (idx + 1).toString();
+                
+                var div = document.createElement('div');
+                div.className = 'p-3 rounded-lg border-2 transition-all ' + borderClass;
+                
+                var html = '<div class="flex items-center justify-between">';
+                html = html + '<div class="flex items-center gap-3">';
+                html = html + '<div class="w-8 h-8 rounded-full flex items-center justify-center font-semibold ' + badgeClass + '">';
+                html = html + badgeText;
+                html = html + '</div>';
+                html = html + '<div>';
+                html = html + '<div class="font-medium text-gray-800">' + ex.name + '</div>';
+                html = html + '<div class="text-xs text-gray-600">' + ex.focus + '</div>';
+                html = html + '</div>';
+                html = html + '</div>';
+                html = html + '<div class="text-sm text-gray-600">' + ex.duration.toString() + 's</div>';
+                html = html + '</div>';
+                
+                div.innerHTML = html;
+                listEl.appendChild(div);
+            }
+        }
+
+        function toggleTimer() {
+            isRunning = !isRunning;
+            
+            if (isRunning) {
+                document.getElementById('playIcon').style.display = 'none';
+                document.getElementById('pauseIcon').style.display = 'block';
+                document.getElementById('playPauseText').textContent = 'Pause';
+                
+                timerInterval = setInterval(function() {
+                    timeLeft = timeLeft - 1;
+                    document.getElementById('timerDisplay').textContent = formatTime(timeLeft);
+                    updateProgress();
+                    
+                    if (timeLeft === 0) {
+                        if (currentIndex < exercises.length - 1) {
+                            completedExercises.push(currentIndex);
+                            currentIndex = currentIndex + 1;
+                            timeLeft = exercises[currentIndex].duration;
+                            updateDisplay();
+                        } else {
+                            isRunning = false;
+                            completedExercises.push(currentIndex);
+                            clearInterval(timerInterval);
+                            showComplete();
+                        }
+                    }
+                }, 1000);
+            } else {
+                document.getElementById('playIcon').style.display = 'block';
+                document.getElementById('pauseIcon').style.display = 'none';
+                document.getElementById('playPauseText').textContent = 'Start';
+                clearInterval(timerInterval);
+            }
+        }
+
+        function skipExercise() {
+            if (currentIndex < exercises.length - 1) {
+                completedExercises.push(currentIndex);
+                currentIndex = currentIndex + 1;
+                timeLeft = exercises[currentIndex].duration;
+                isRunning = false;
+                clearInterval(timerInterval);
+                document.getElementById('playIcon').style.display = 'block';
+                document.getElementById('pauseIcon').style.display = 'none';
+                document.getElementById('playPauseText').textContent = 'Start';
+                updateDisplay();
+            }
+        }
+
+        function showComplete() {
+            document.getElementById('exerciseCard').style.display = 'none';
+            document.getElementById('completeCard').style.display = 'block';
+            renderExerciseList();
+        }
+
+        function resetRoutine() {
+            currentIndex = 0;
+            timeLeft = exercises[0].duration;
+            isRunning = false;
+            completedExercises = [];
+            clearInterval(timerInterval);
+            document.getElementById('exerciseCard').style.display = 'block';
+            document.getElementById('completeCard').style.display = 'none';
+            document.getElementById('playIcon').style.display = 'block';
+            document.getElementById('pauseIcon').style.display = 'none';
+            document.getElementById('playPauseText').textContent = 'Start';
+            updateDisplay();
+        }
+
+        document.getElementById('playPauseBtn').addEventListener('click', toggleTimer);
+        document.getElementById('skipBtn').addEventListener('click', skipExercise);
+        document.getElementById('resetBtn').addEventListener('click', resetRoutine);
+
+        updateDisplay();
+    </script>
+</body>
+</html>
+
+<!--
+    https://postimg.cc/gallery/kVZF0sc
+
+
+
+    [url=https://postimg.cc/mPXLZjy2][img]https://i.postimg.cc/mPXLZjy2/90-90-hip.jpg[/img][/url]
+
+    [url=https://postimg.cc/k21JMsvG][img]https://i.postimg.cc/k21JMsvG/brettzell-stretch.jpg[/img][/url]
+
+    [url=https://postimg.cc/pmGWVCJ5][img]https://i.postimg.cc/pmGWVCJ5/cat-cow.jpg[/img][/url]
+
+    [url=https://postimg.cc/QF48NmJT][img]https://i.postimg.cc/QF48NmJT/child-pose-to-cobra.png[/img][/url]
+
+    [url=https://postimg.cc/zytzD7FW][img]https://i.postimg.cc/zytzD7FW/downward-dog-pedaling.jpg[/img][/url]
+
+    [url=https://postimg.cc/68jW6cfn][img]https://i.postimg.cc/68jW6cfn/kneeling-hipflexor.jpg[/img][/url]
+
+    [url=https://postimg.cc/HJrprM68][img]https://i.postimg.cc/HJrprM68/lizard-pose.png[/img][/url]
+
+    [url=https://postimg.cc/CRPhM7sj][img]https://i.postimg.cc/CRPhM7sj/standing-pike.jpg[/img][/url]
+
+    [url=https://postimg.cc/QBFXF7fq][img]https://i.postimg.cc/QBFXF7fq/thread-the-needle.png[/img][/url]
+
+    [url=https://postimg.cc/yJDVDRL9][img]https://i.postimg.cc/yJDVDRL9/worlds-greatest-stretch.jpg[/img][/url]
+
+
+
+    <a href="https://postimg.cc/mPXLZjy2">
+    <img src="https://i.postimg.cc/mPXLZjy2/90-90-hip.jpg" alt="90-90-hip.jpg">
+    </a>
+
+    <a href="https://postimg.cc/k21JMsvG">
+    <img src="https://i.postimg.cc/k21JMsvG/brettzell-stretch.jpg" alt="brettzell-stretch.jpg">
+    </a>
+
+    <a href="https://postimg.cc/pmGWVCJ5">
+    <img src="https://i.postimg.cc/pmGWVCJ5/cat-cow.jpg" alt="cat-cow.jpg">
+    </a>
+
+    <a href="https://postimg.cc/QF48NmJT">
+    <img src="https://i.postimg.cc/QF48NmJT/child-pose-to-cobra.png" alt="child-pose-to-cobra.png">
+    </a>
+
+    <a href="https://postimg.cc/zytzD7FW">
+    <img src="https://i.postimg.cc/zytzD7FW/downward-dog-pedaling.jpg" alt="downward-dog-pedaling.jpg">
+    </a>
+
+    <a href="https://postimg.cc/68jW6cfn">
+    <img src="https://i.postimg.cc/68jW6cfn/kneeling-hipflexor.jpg" alt="kneeling-hipflexor.jpg">
+    </a>
+
+    <a href="https://postimg.cc/HJrprM68">
+    <img src="https://i.postimg.cc/HJrprM68/lizard-pose.png" alt="lizard-pose.png">
+    </a>
+
+    <a href="https://postimg.cc/CRPhM7sj">
+    <img src="https://i.postimg.cc/CRPhM7sj/standing-pike.jpg" alt="standing-pike.jpg">
+    </a>
+
+    <a href="https://postimg.cc/QBFXF7fq">
+    <img src="https://i.postimg.cc/QBFXF7fq/thread-the-needle.png" alt="thread-the-needle.png">
+    </a>
+
+    <a href="https://postimg.cc/yJDVDRL9">
+    <img src="https://i.postimg.cc/yJDVDRL9/worlds-greatest-stretch.jpg" alt="worlds-greatest-stretch.jpg">
+    </a>
+ -->
